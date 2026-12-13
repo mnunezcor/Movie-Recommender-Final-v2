@@ -646,55 +646,56 @@ def render_about_page() -> None:
 # -----------------------------------------------------------------------------
 # Shared header and primary navigation
 # -----------------------------------------------------------------------------
-header_left, header_right = st.columns([3, 1])
-with header_left:
-    st.markdown(
-        '<p class="brand-wordmark">🎬 Cinematch</p>',
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        '<p class="brand-tagline">Discover your next favorite movie.</p>',
-        unsafe_allow_html=True,
-    )
-with header_right:
-    st.markdown("<div style='height:.4rem'></div>", unsafe_allow_html=True)
-    st.markdown(
-        '<div style="text-align:right"><span class="metric-chip">MOVIE DISCOVERY, PERSONALIZED</span></div>',
-        unsafe_allow_html=True,
-    )
 
-st.markdown('<div class="main-nav-shell">', unsafe_allow_html=True)
-nav_spacer, discover_col, watchlist_col, about_col, nav_end = st.columns(
-    [0.2, 1.45, 1.65, 1.05, 2.0], gap="medium"
+st.markdown(
+    """
+    <div class="brand-header">
+        <div class="brand-copy">
+            <div class="brand-wordmark">🎬 Cinematch</div>
+            <div class="brand-tagline">
+                Discover your next favorite movie.
+            </div>
+        </div>
+        <div class="brand-badge">
+            PERSONALIZED MOVIE DISCOVERY
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
-with discover_col:
-    st.button(
-        "🎬  Discover",
-        key="page_discover",
-        type="primary" if st.session_state.active_page == "Discover" else "secondary",
-        use_container_width=True,
-        on_click=set_page,
-        args=("Discover",),
-    )
-with watchlist_col:
-    st.button(
-        f"📌  Watchlist  ({len(st.session_state.watchlist)})",
-        key="page_watchlist",
-        type="primary" if st.session_state.active_page == "Watchlist" else "secondary",
-        use_container_width=True,
-        on_click=set_page,
-        args=("Watchlist",),
-    )
-with about_col:
-    st.button(
-        "ⓘ  About",
-        key="page_about",
-        type="primary" if st.session_state.active_page == "About" else "secondary",
-        use_container_width=True,
-        on_click=set_page,
-        args=("About",),
-    )
-st.markdown("</div>", unsafe_allow_html=True)
+
+with st.container(border=True):
+    nav_cols = st.columns([1.4, 1.5, 1.0], gap="medium")
+
+    with nav_cols[0]:
+        st.button(
+            "🎬 Discover",
+            key="page_discover",
+            type="primary" if st.session_state.active_page == "Discover" else "secondary",
+            use_container_width=True,
+            on_click=set_page,
+            args=("Discover",),
+        )
+
+    with nav_cols[1]:
+        st.button(
+            f"📌 Watchlist ({len(st.session_state.watchlist)})",
+            key="page_watchlist",
+            type="primary" if st.session_state.active_page == "Watchlist" else "secondary",
+            use_container_width=True,
+            on_click=set_page,
+            args=("Watchlist",),
+        )
+
+    with nav_cols[2]:
+        st.button(
+            "ⓘ About",
+            key="page_about",
+            type="primary" if st.session_state.active_page == "About" else "secondary",
+            use_container_width=True,
+            on_click=set_page,
+            args=("About",),
+        )
 
 if st.session_state.active_page == "Watchlist":
     render_watchlist_page()
@@ -702,7 +703,6 @@ if st.session_state.active_page == "Watchlist":
 elif st.session_state.active_page == "About":
     render_about_page()
     st.stop()
-
 
 # -----------------------------------------------------------------------------
 # Discovery journey navigation
